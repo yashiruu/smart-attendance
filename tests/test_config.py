@@ -28,3 +28,33 @@ def test_example_config_is_valid():
     example = Path(__file__).parents[1] / "config.example.toml"
     cfg = load_config(example)
     assert cfg.face.threshold == Config().face.threshold
+
+
+def test_app_section(tmp_path):
+    path = tmp_path / "config.toml"
+    path.write_text('[app]\ntheme = "dark"\ndeveloper_mode = true\n', encoding="utf-8")
+    cfg = load_config(path)
+    assert cfg.app.theme == "dark"
+    assert cfg.app.developer_mode is True
+    assert Config().app.developer_mode is False
+
+
+def test_invalid_theme_is_rejected(tmp_path):
+    import pytest
+
+    path = tmp_path / "config.toml"
+    path.write_text('[app]\ntheme = "blue"\n', encoding="utf-8")
+    with pytest.raises(ValueError, match="theme"):
+        load_config(path)
+
+
+def test_developer_section(tmp_path):
+    import pytest
+
+    assert Config().developer.camera_test_mode == "multi"
+    path = tmp_path / "config.toml"
+    path.write_text('[developer]\ncamera_test_mode = "single"\n', encoding="utf-8")
+    assert load_config(path).developer.camera_test_mode == "single"
+    path.write_text('[developer]\ncamera_test_mode = "all"\n', encoding="utf-8")
+    with pytest.raises(ValueError, match="camera_test_mode"):
+        load_config(path)

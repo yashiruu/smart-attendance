@@ -21,6 +21,20 @@ class AttendanceRecord:
 
 
 @dataclass(frozen=True)
+class StudentSummary:
+    nobp: str
+    name: str
+    enrolled_on: str
+    photos: int
+    present_days: int
+    total_days: int  # attendance days since enrollment
+
+    @property
+    def attendance_rate(self) -> float | None:
+        return self.present_days / self.total_days if self.total_days else None
+
+
+@dataclass(frozen=True)
 class ReportRow:
     no: int
     nobp: str
@@ -34,4 +48,4 @@ class ReportRow:
 
     @property
     def status(self) -> str:
-        return "Hadir" if self.present else "Tidak Hadir"
+        return "Present" if self.present else "Absent"

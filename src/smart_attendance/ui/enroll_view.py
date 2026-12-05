@@ -14,13 +14,13 @@ from smart_attendance.ui.common import FormDialog
 if TYPE_CHECKING:
     from smart_attendance.ui.app import App
 
-TITLE = "Daftar Wajah"
+TITLE = "Register Face"
 
 
 def run_enrollment(app: App) -> None:
     values = FormDialog(app.window, TITLE, [
-        ("nobp", "NoBP", False),
-        ("name", "Nama", False),
+        ("nobp", "Student ID", False),
+        ("name", "Name", False),
         ("password", "Password", True),
     ]).show()
     if values is None:
@@ -35,7 +35,7 @@ def run_enrollment(app: App) -> None:
 
     cfg = app.config.enrollment
     try:
-        camera = EnrollmentCamera(app.window, app.config.camera.index, app.detector,
+        camera = EnrollmentCamera(app.window, app.camera_index, app.detector,
                                   cfg.poses, cfg.photos_per_pose)
     except CameraError as e:
         Messagebox.show_error(str(e), TITLE, parent=app.window)
@@ -45,7 +45,7 @@ def run_enrollment(app: App) -> None:
         Messagebox.show_error(camera.error, TITLE, parent=app.window)
         return
     if camera.faces is None:
-        Messagebox.show_warning("Pendaftaran dibatalkan.", TITLE, parent=app.window)
+        Messagebox.show_warning("Registration cancelled.", TITLE, parent=app.window)
         return
 
     try:
@@ -54,5 +54,5 @@ def run_enrollment(app: App) -> None:
         Messagebox.show_error(str(e), TITLE, parent=app.window)
         return
     app.attendance.reload()
-    Messagebox.show_info(f"Data wajah {name} ({nobp}) berhasil disimpan.", TITLE,
+    Messagebox.show_info(f"Face data for {name} ({nobp}) saved.", TITLE,
                          parent=app.window)

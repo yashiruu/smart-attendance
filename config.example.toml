@@ -1,8 +1,15 @@
 # Copy this file to config.toml and adjust for your machine.
 # config.toml is git-ignored. Every key is optional; defaults are shown.
 
+[app]
+theme = "system"          # "light", "dark" or "system" (follow the Windows setting)
+developer_mode = false    # true adds Camera Test and Students to the main menu
+
+[developer]               # only used when developer_mode = true
+camera_test_mode = "multi"  # Camera Test default: "single" (largest face only) or "multi" (every face)
+
 [camera]
-index = 0                 # 0 = built-in webcam; try 1, 2, ... for external cameras
+index = 0                 # default camera; the app lists every camera it finds and lets you switch
 
 [face]
 model = "facenet"         # loads models/<model>.onnx
@@ -10,7 +17,7 @@ threshold = 0.70          # max L2 distance between normalised embeddings; chose
 use_gpu = true            # use DirectML when a GPU is available, else CPU
 
 [enrollment]
-poses = ["Depan", "Samping", "Tambahan"]
+poses = ["Front", "Side", "Extra"]
 photos_per_pose = 10
 
 [verification]

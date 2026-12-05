@@ -11,6 +11,32 @@ ENV_VAR = "SMART_ATTENDANCE_CONFIG"
 
 
 @dataclass(frozen=True)
+class AppConfig:
+    theme: str = "system"  # "light", "dark" or "system" (follow Windows)
+    # Temporary switch until proper roles (developer / administrator / user) exist.
+    developer_mode: bool = False
+
+    def __post_init__(self) -> None:
+        if self.theme not in {"light", "dark", "system"}:
+            raise ValueError(f'[app] theme must be "light", "dark" or "system", not {self.theme!r}')
+
+
+CAMERA_TEST_MODES = ("single", "multi")
+
+
+@dataclass(frozen=True)
+class DeveloperConfig:
+    # Camera Test: "single" recognises only the largest face (like attendance),
+    # "multi" recognises every face in view. Can be switched inside the app.
+    camera_test_mode: str = "multi"
+
+    def __post_init__(self) -> None:
+        if self.camera_test_mode not in CAMERA_TEST_MODES:
+            raise ValueError('[developer] camera_test_mode must be "single" or "multi", '
+                             f"not {self.camera_test_mode!r}")
+
+
+@dataclass(frozen=True)
 class CameraConfig:
     index: int = 0
 
@@ -26,7 +52,7 @@ class FaceConfig:
 
 @dataclass(frozen=True)
 class EnrollmentConfig:
-    poses: tuple[str, ...] = ("Depan", "Samping", "Tambahan")
+    poses: tuple[str, ...] = ("Front", "Side", "Extra")
     photos_per_pose: int = 10
 
 
@@ -39,6 +65,8 @@ class VerificationConfig:
 @dataclass(frozen=True)
 class Config:
     root: Path = field(default_factory=Path.cwd)
+    app: AppConfig = field(default_factory=AppConfig)
+    developer: DeveloperConfig = field(default_factory=DeveloperConfig)
     camera: CameraConfig = field(default_factory=CameraConfig)
     face: FaceConfig = field(default_factory=FaceConfig)
     enrollment: EnrollmentConfig = field(default_factory=EnrollmentConfig)
@@ -80,6 +108,8 @@ def load_config(path: str | Path | None = None) -> Config:
         enrollment["poses"] = tuple(enrollment["poses"])
     return Config(
         root=path.resolve().parent,
+        app=AppConfig(**raw.get("app", {})),
+        developer=DeveloperConfig(**raw.get("developer", {})),
         camera=CameraConfig(**raw.get("camera", {})),
         face=FaceConfig(**raw.get("face", {})),
         enrollment=EnrollmentConfig(**enrollment),

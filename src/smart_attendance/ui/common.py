@@ -7,16 +7,20 @@ from importlib import resources
 
 import ttkbootstrap as tb
 
+from smart_attendance.ui.theme import apply_title_bar, is_dark
+
 
 def icon_path() -> str:
     return str(resources.files("smart_attendance") / "assets" / "app.ico")
 
 
 def set_icon(window: tk.Misc) -> None:
+    """Apply the app icon and a title bar matching the current theme."""
     try:
         window.iconbitmap(icon_path())
     except tk.TclError:  # e.g. platforms without .ico support
         pass
+    apply_title_bar(window, is_dark(window))
 
 
 def center(window: tk.Toplevel | tk.Tk) -> None:
@@ -28,7 +32,7 @@ def center(window: tk.Toplevel | tk.Tk) -> None:
 
 
 class FormDialog(tb.Toplevel):
-    """A modal dialog with labelled entry fields and OK / Batal buttons.
+    """A modal dialog with labelled entry fields and OK / Cancel buttons.
 
     `fields` is a list of (key, label, is_secret). After `show()`, the result
     is a dict of the entered values, or None if the dialog was cancelled.
@@ -56,7 +60,7 @@ class FormDialog(tb.Toplevel):
         buttons = tb.Frame(body)
         buttons.grid(row=len(fields), column=0, columnspan=2, pady=(15, 0))
         tb.Button(buttons, text="OK", width=10, command=self._ok).pack(side="left", padx=5)
-        tb.Button(buttons, text="Batal", width=10, command=self.destroy,
+        tb.Button(buttons, text="Cancel", width=10, command=self.destroy,
                   bootstyle="secondary").pack(side="left", padx=5)
 
         self.bind("<Return>", lambda _e: self._ok())

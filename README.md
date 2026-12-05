@@ -24,19 +24,28 @@ This started as my undergraduate thesis project (2022–2023). This repository i
 version: the same three features, rewritten into tested modules, with the bugs from the
 original fixed and its accuracy measured.
 
-> The app's interface is in Indonesian (*Daftar Wajah* = enroll face, *Ambil Absensi* = take
-> attendance, *Rekap Absensi* = attendance report). The screenshots use made-up students.
+> The screenshots use made-up students.
 
 ## Features
 
-- **Enroll a face**: a student enters their student number (NoBP), name and password, then
+- **Enroll a face**: a student enters their student ID, name and password, then
   takes 30 photos in three poses. A photo can only be taken when exactly one face is in view.
-- **Take attendance**: the student enters their NoBP and looks at the camera. Attendance is
+- **Take attendance**: the student enters their student ID and looks at the camera. Attendance is
   recorded after the face matches in 5 frames in a row. If it doesn't match within 15
   seconds, the password works as a fallback.
 - **Attendance report**: present/absent per day, with CSV export.
-- Camera preview inside the app, automatic GPU use (any DirectX 12 GPU) with CPU fallback,
+- Camera preview inside the app. Every connected camera is detected at startup and can be
+  picked in the main window (the default comes from `[camera] index`).
+- Automatic GPU use (any DirectX 12 GPU) with CPU fallback,
   and settings in one `config.toml`.
+- Light and dark theme: follows Windows by default, with a toggle in the main window.
+- **Developer mode** (`[app] developer_mode = true` in `config.toml`) adds:
+  - *Camera Test*: a live camera test that names the faces it recognises and shows the
+    distance, fps and detection and embedding times. It has two modes, switchable in the app
+    (default set by `[developer] camera_test_mode`): *single* recognises only the largest
+    face, as attendance does, and *multi* recognises every face.
+  - *Students*: all enrolled students with photo count and attendance rate, plus each
+    student's attendance history.
 
 ## How it works
 

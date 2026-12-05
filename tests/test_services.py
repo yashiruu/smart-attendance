@@ -5,7 +5,12 @@ import pytest
 from smart_attendance.models import AttendanceRecord
 from smart_attendance.services.attendance import AttendanceService, MatchStreak
 from smart_attendance.services.enrollment import EnrollmentError, EnrollmentService
-from smart_attendance.services.report import daily_report, export_csv
+from smart_attendance.services.report import (
+    daily_report,
+    export_csv,
+    student_history,
+    student_summaries,
+)
 from tests.conftest import face
 
 
@@ -18,9 +23,9 @@ def enrolled(store, embedder):
 
 
 @pytest.mark.parametrize("nobp,name,password,message", [
-    ("abc", "Ani", "rahasia", "angka"),
-    ("100", "Ani", "rahasia", "sudah terdaftar"),
-    ("300", "  ", "rahasia", "Nama"),
+    ("abc", "Ani", "rahasia", "number"),
+    ("100", "Ani", "rahasia", "already registered"),
+    ("300", "  ", "rahasia", "Name"),
     ("300", "Cici", "123", "Password"),
 ])
 def test_enrollment_validation(enrolled, embedder, nobp, name, password, message):
@@ -61,16 +66,39 @@ def test_daily_report(enrolled, tmp_path):
     enrolled.add_attendance(AttendanceRecord("200", "2023-01-29", "07:30:00"))
 
     rows = daily_report(enrolled, "2023-01-28")  # Budi not enrolled yet
-    assert [(r.nobp, r.status) for r in rows] == [("100", "Tidak Hadir")]
+    assert [(r.nobp, r.status) for r in rows] == [("100", "Absent")]
 
     rows = daily_report(enrolled, "2023-01-29")
     assert [(r.no, r.nobp, r.time, r.status) for r in rows] == [
-        (1, "100", None, "Tidak Hadir"),
-        (2, "200", "07:30:00", "Hadir"),
+        (1, "100", None, "Absent"),
+        (2, "200", "07:30:00", "Present"),
     ]
 
     path = tmp_path / "out.csv"
     export_csv(rows, path)
     lines = path.read_text(encoding="utf-8-sig").splitlines()
-    assert lines[0] == "No,NoBP,Nama,Tanggal,Jam,Keterangan"
-    assert lines[2] == "2,200,Budi,2023-01-29,07:30:00,Hadir"
+    assert lines[0] == "No,Student ID,Name,Date,Time,Status"
+    assert lines[2] == "2,200,Budi,2023-01-29,07:30:00,Present"
+
+
+def test_student_summaries_and_history(enrolled):
+    enrolled.add_attendance(AttendanceRecord("100", "2023-01-28", "08:00:00"))
+    enrolled.add_attendance(AttendanceRecord("200", "2023-01-29", "07:30:00"))
+    enrolled.add_attendance(AttendanceRecord("100", "2023-01-30", "08:10:00"))
+
+    summaries = {s.nobp: s for s in student_summaries(enrolled)}
+    ani, budi = summaries["100"], summaries["200"]
+    assert (ani.photos, ani.present_days, ani.total_days) == (2, 2, 3)
+    assert (budi.photos, budi.present_days, budi.total_days) == (1, 1, 2)  # enrolled on the 29th
+    assert budi.attendance_rate == 0.5
+
+    history = student_history(enrolled, "200")
+    assert [(r.date, r.status) for r in history] == [
+        ("2023-01-30", "Absent"),
+        ("2023-01-29", "Present"),
+    ]
+
+
+def test_attendance_rate_without_days(store, embedder):
+    EnrollmentService(store, embedder).enroll("1", "A", "rahasia", [face(1)])
+    assert student_summaries(store)[0].attendance_rate is None

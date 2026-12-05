@@ -27,13 +27,13 @@ class EnrollmentError(ValueError):
 
 def validate_new_student(store: JsonStore, nobp: str, name: str, password: str) -> None:
     if not nobp.isdigit():
-        raise EnrollmentError("NoBP harus berupa angka.")
+        raise EnrollmentError("Student ID must be a number.")
     if nobp in store.load_students():
-        raise EnrollmentError(f"NoBP {nobp} sudah terdaftar.")
+        raise EnrollmentError(f"Student ID {nobp} is already registered.")
     if not name.strip():
-        raise EnrollmentError("Nama tidak boleh kosong.")
+        raise EnrollmentError("Name cannot be empty.")
     if len(password) < 4:
-        raise EnrollmentError("Password minimal 4 karakter.")
+        raise EnrollmentError("Password must be at least 4 characters.")
 
 
 class EnrollmentService:
@@ -47,7 +47,7 @@ class EnrollmentService:
         nobp, name = nobp.strip(), name.strip()
         validate_new_student(self.store, nobp, name, password)
         if not faces_rgb:
-            raise EnrollmentError("Tidak ada foto wajah yang direkam.")
+            raise EnrollmentError("No face photos were captured.")
 
         folder = self.store.faces_dir(nobp)
         folder.mkdir(parents=True, exist_ok=True)
