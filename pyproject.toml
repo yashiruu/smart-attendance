@@ -7,6 +7,7 @@ name = "smart-attendance"
 version = "2.0.0.dev0"
 description = "Face-recognition attendance desktop app (FaceNet embeddings + ONNX Runtime + Tkinter)."
 readme = "README.md"
+license = "MIT"
 requires-python = ">=3.11"
 authors = [{ name = "Yasir Chaniago" }]
 dependencies = [
