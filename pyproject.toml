@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "smart-attendance"
+version = "2.0.0.dev0"
+description = "Face-recognition attendance desktop app (FaceNet embeddings + ONNX Runtime + Tkinter)."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Yasir Chaniago" }]
+dependencies = [
+    "numpy",
+    "opencv-python",
+    "pillow",
+    "ttkbootstrap",
+    # DirectML runs on any DirectX 12 GPU on Windows and falls back to CPU.
+    "onnxruntime-directml; sys_platform == 'win32'",
+    "onnxruntime; sys_platform != 'win32'",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+eval = ["matplotlib"]
+
+[project.scripts]
+smart-attendance = "smart_attendance.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/smart_attendance"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

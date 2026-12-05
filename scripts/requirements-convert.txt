@@ -1,0 +1,8 @@
+# One-off environment for scripts/convert_facenet.py (Python 3.10).
+# TensorFlow 2.10 is needed only to read the old Keras .h5 file.
+# Versions pinned to a set known to resolve together (TF 2.10 needs protobuf < 3.20).
+tensorflow-cpu==2.10.1
+tf2onnx==1.14.0
+onnx==1.12.0
+onnxruntime==1.23.2
+numpy==1.23.5

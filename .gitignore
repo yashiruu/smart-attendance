@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Environments
+.venv/
+.venv-*/
+
+# Editor
+.vscode/
+.idea/
+
+# Local config (copy config.example.toml -> config.toml)
+config.toml
+
+# Personal data: face photos, embeddings, student & attendance records
+data/
+
+# Model weights (third-party; obtain via scripts, never commit)
+models/
+*.h5
+*.onnx
+*.pkl
+
+# Build output
+build/
+dist/
+*.spec

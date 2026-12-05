@@ -1,0 +1,13 @@
+# Copy this file to config.toml and adjust for your machine.
+# config.toml is git-ignored.
+
+[camera]
+index = 0                 # 0 = built-in webcam; try 1, 2, ... for external cameras
+
+[face]
+model = "facenet"         # which embedder to use (see models/)
+threshold = 0.75          # max L2 distance between normalised embeddings (provisional; tuned by scripts/evaluate.py)
+
+[paths]
+data_dir = "data"
+models_dir = "models"
