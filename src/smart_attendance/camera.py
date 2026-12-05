@@ -20,8 +20,8 @@ class Camera:
         self._cap: cv2.VideoCapture | None = None
 
     def __enter__(self) -> Camera:
-        # DirectShow opens much faster than the default backend on Windows.
-        backend = cv2.CAP_DSHOW if sys.platform == "win32" else cv2.CAP_ANY
+        # On Windows, Media Foundation gives ~30 fps where DirectShow gave ~8 fps.
+        backend = cv2.CAP_MSMF if sys.platform == "win32" else cv2.CAP_ANY
         self._cap = cv2.VideoCapture(self.index, backend)
         if not self._cap.isOpened():
             self._cap.release()

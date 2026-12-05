@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 from ttkbootstrap.dialogs import Messagebox
 
 from smart_attendance.camera import CameraError
-from smart_attendance.ui.camera_window import verify_face
+from smart_attendance.ui.camera_view import VerificationCamera
 from smart_attendance.ui.common import FormDialog
 
 if TYPE_CHECKING:
@@ -34,11 +34,17 @@ def run_attendance(app: App) -> None:
 
     cfg = app.config.verification
     try:
-        verified = verify_face(app.config.camera.index, app.detector, app.attendance, nobp,
-                               cfg.consecutive_matches, cfg.timeout_seconds)
+        camera = VerificationCamera(app.window, app.config.camera.index, app.detector,
+                                    app.attendance, nobp, cfg.consecutive_matches,
+                                    cfg.timeout_seconds)
     except CameraError as e:
         Messagebox.show_error(str(e), TITLE, parent=app.window)
         return
+    camera.run()
+    if camera.error:
+        Messagebox.show_error(camera.error, TITLE, parent=app.window)
+        return
+    verified = camera.result
     if verified is None:
         return
     if not verified and not _password_fallback(app, nobp):

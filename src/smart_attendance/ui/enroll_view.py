@@ -8,7 +8,7 @@ from ttkbootstrap.dialogs import Messagebox
 
 from smart_attendance.camera import CameraError
 from smart_attendance.services.enrollment import EnrollmentError, validate_new_student
-from smart_attendance.ui.camera_window import capture_enrollment_faces
+from smart_attendance.ui.camera_view import EnrollmentCamera
 from smart_attendance.ui.common import FormDialog
 
 if TYPE_CHECKING:
@@ -34,23 +34,22 @@ def run_enrollment(app: App) -> None:
         return
 
     cfg = app.config.enrollment
-    Messagebox.show_info(
-        f"Kamera akan terbuka. Ambil {cfg.photos_per_pose} foto untuk setiap pose: "
-        f"{', '.join(cfg.poses)}.\n\nTekan Enter untuk mengambil foto, Esc untuk batal.",
-        TITLE, parent=app.window,
-    )
     try:
-        faces = capture_enrollment_faces(app.config.camera.index, app.detector,
-                                         cfg.poses, cfg.photos_per_pose)
+        camera = EnrollmentCamera(app.window, app.config.camera.index, app.detector,
+                                  cfg.poses, cfg.photos_per_pose)
     except CameraError as e:
         Messagebox.show_error(str(e), TITLE, parent=app.window)
         return
-    if faces is None:
+    camera.run()
+    if camera.error:
+        Messagebox.show_error(camera.error, TITLE, parent=app.window)
+        return
+    if camera.faces is None:
         Messagebox.show_warning("Pendaftaran dibatalkan.", TITLE, parent=app.window)
         return
 
     try:
-        app.enrollment.enroll(nobp, name, password, faces)
+        app.enrollment.enroll(nobp, name, password, camera.faces)
     except EnrollmentError as e:
         Messagebox.show_error(str(e), TITLE, parent=app.window)
         return
