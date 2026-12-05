@@ -27,4 +27,4 @@ def test_values_and_relative_paths(tmp_path):
 def test_example_config_is_valid():
     example = Path(__file__).parents[1] / "config.example.toml"
     cfg = load_config(example)
-    assert cfg.face.threshold == 0.75
+    assert cfg.face.threshold == Config().face.threshold

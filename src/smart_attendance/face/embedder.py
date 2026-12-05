@@ -48,6 +48,9 @@ class FaceEmbedder:
     def embed(self, face_rgb: np.ndarray) -> np.ndarray:
         return self.embed_many([face_rgb])[0]
 
-    def embed_many(self, faces_rgb: list[np.ndarray]) -> np.ndarray:
+    def embed_many(self, faces_rgb: list[np.ndarray], normalize: bool = True) -> np.ndarray:
+        """Embed a list of faces. `normalize=False` returns raw model output
+        (only needed to reproduce the old thesis behaviour in evaluation)."""
         batch = np.stack([preprocess(face) for face in faces_rgb])
-        return l2_normalize(self._run(batch))
+        out = self._run(batch)
+        return l2_normalize(out) if normalize else out

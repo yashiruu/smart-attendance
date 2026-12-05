@@ -6,7 +6,7 @@ index = 0                 # 0 = built-in webcam; try 1, 2, ... for external came
 
 [face]
 model = "facenet"         # loads models/<model>.onnx
-threshold = 0.75          # max L2 distance between normalised embeddings (provisional; tuned by scripts/evaluate.py)
+threshold = 0.70          # max L2 distance between normalised embeddings; chosen with scripts/evaluate.py
 use_gpu = true            # use DirectML when a GPU is available, else CPU
 
 [enrollment]

@@ -18,7 +18,9 @@ class CameraConfig:
 @dataclass(frozen=True)
 class FaceConfig:
     model: str = "facenet"
-    threshold: float = 0.75
+    # Chosen with scripts/evaluate.py: no impostor accepted, with a margin of 0.08
+    # below the closest impostor pair (see docs/evaluation).
+    threshold: float = 0.70
     use_gpu: bool = True
 
 

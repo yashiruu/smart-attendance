@@ -1,0 +1,50 @@
+{
+  "model": "facenet",
+  "device": "GPU (DmlExecutionProvider)",
+  "ms_per_image": 5.32,
+  "people": 10,
+  "train_images": 297,
+  "test_images": 100,
+  "current": {
+    "genuine_pairs": 100,
+    "impostor_pairs": 900,
+    "rank1_accuracy": 0.99,
+    "eer": 0.01,
+    "eer_point": {
+      "threshold": 0.8141648173332214,
+      "far": 0.01,
+      "frr": 0.01
+    },
+    "zero_far_point": {
+      "threshold": 0.7483830451965332,
+      "far": 0.0,
+      "frr": 0.02
+    },
+    "configured_point": {
+      "threshold": 0.7,
+      "far": 0.0,
+      "frr": 0.03
+    }
+  },
+  "thesis": {
+    "genuine_pairs": 100,
+    "impostor_pairs": 900,
+    "rank1_accuracy": 0.99,
+    "eer": 0.02,
+    "eer_point": {
+      "threshold": 9.423883438110352,
+      "far": 0.02,
+      "frr": 0.02
+    },
+    "zero_far_point": {
+      "threshold": 8.409353733062744,
+      "far": 0.0,
+      "frr": 0.03
+    },
+    "configured_point": {
+      "threshold": 7.0,
+      "far": 0.0,
+      "frr": 0.14
+    }
+  }
+}
