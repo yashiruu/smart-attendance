@@ -5,6 +5,12 @@
 <h1 align="center">Smart Attendance</h1>
 
 <p align="center">
+  <a href="https://github.com/yashiruu/smart-attendance/actions/workflows/ci.yml"><img src="https://github.com/yashiruu/smart-attendance/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <img src="https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue" alt="Python 3.11 | 3.12 | 3.13">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT license"></a>
+</p>
+
+<p align="center">
   A desktop attendance app that recognises students by their face.<br>
   FaceNet embeddings · ONNX Runtime (automatic GPU via DirectML) · Tkinter
 </p>
