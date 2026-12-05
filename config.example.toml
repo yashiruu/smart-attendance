@@ -1,13 +1,22 @@
 # Copy this file to config.toml and adjust for your machine.
-# config.toml is git-ignored.
+# config.toml is git-ignored. Every key is optional; defaults are shown.
 
 [camera]
 index = 0                 # 0 = built-in webcam; try 1, 2, ... for external cameras
 
 [face]
-model = "facenet"         # which embedder to use (see models/)
+model = "facenet"         # loads models/<model>.onnx
 threshold = 0.75          # max L2 distance between normalised embeddings (provisional; tuned by scripts/evaluate.py)
+use_gpu = true            # use DirectML when a GPU is available, else CPU
+
+[enrollment]
+poses = ["Depan", "Samping", "Tambahan"]
+photos_per_pose = 10
+
+[verification]
+consecutive_matches = 5   # frames in a row that must match before attendance is recorded
+timeout_seconds = 15
 
 [paths]
-data_dir = "data"
+data_dir = "data"         # relative to this file
 models_dir = "models"

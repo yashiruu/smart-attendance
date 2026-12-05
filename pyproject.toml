@@ -11,7 +11,7 @@ requires-python = ">=3.11"
 authors = [{ name = "Yasir Chaniago" }]
 dependencies = [
     "numpy",
-    "opencv-python",
+    "opencv-python>=4.8,<5",  # OpenCV 5 drops the Haar cascade face detector
     "pillow",
     "ttkbootstrap",
     # DirectML runs on any DirectX 12 GPU on Windows and falls back to CPU.
